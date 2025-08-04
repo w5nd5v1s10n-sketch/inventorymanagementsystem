@@ -1,5 +1,9 @@
 <?php
 session_start();
+if (!isset($_SESSION['login']) || $_SESSION['login'] !== true) {
+    header("Location: Login.php");
+    exit();
+}
 require_once "config.php";
 
 isset($_SESSION['login']) && $_SESSION['login']===true? '': header("Location:Login.php");
@@ -147,45 +151,57 @@ $companyName = $companyProfile['name'];
     </a>
 </li>
 <li class="navList">
+    <?php if (!isset($_SESSION['guest']) || $_SESSION['guest'] === false): ?>
     <a href="Product.php">
         <ion-icon name="add-circle"></ion-icon> <!-- Change to the desired icon name, e.g., "bag-outline" for product -->
         <span class="links">Add Product</span>
     </a>
+    <?php endif; ?>
 </li>
 
     <li class="navList">
+        <?php if (!isset($_SESSION['guest']) || $_SESSION['guest'] === false): ?>
         <a href="Category.php">
             <ion-icon name="grid"></ion-icon> <!-- Change to the desired icon name, e.g., "person-outline" for account -->
             <span class="links">Category</span>
         </a>
+        <?php endif; ?>
     </li>  
 
     <li class="navList">
+        <?php if (!isset($_SESSION['guest']) || $_SESSION['guest'] === false): ?>
         <a href="Order.php">
         <ion-icon name="swap-horizontal"></ion-icon> <!-- Change to the desired icon name, e.g., "person-outline" for account -->
             <span class="links">Product Transfer</span>
         </a>
+        <?php endif; ?>
     </li> 
 
     <li class="navList">
+        <?php if (!isset($_SESSION['guest']) || $_SESSION['guest'] === false): ?>
         <a href="Reports.php">
             <ion-icon name="reader"></ion-icon> <!-- Change to the desired icon name, e.g., "person-outline" for account -->
             <span class="links">Inventory Journal</span>
         </a>
+        <?php endif; ?>
     </li> 
 
     <li class="navList">
+        <?php if (!isset($_SESSION['guest']) || $_SESSION['guest'] === false): ?>
         <a href="audittrails.php">
         <ion-icon name="receipt"></ion-icon> <!-- Change to the desired icon name, e.g., "person-outline" for account -->
             <span class="links">Audit trails</span>
         </a>
+        <?php endif; ?>
     </li> 
 
     <li class="navList">
+        <?php if (!isset($_SESSION['guest']) || $_SESSION['guest'] === false): ?>
         <a href="Settings.php">
             <ion-icon name="cog"></ion-icon> <!-- Change to the desired icon name, e.g., "person-outline" for account -->
             <span class="links">Settings</span>
         </a>
+        <?php endif; ?>
     </li>          
             </ul>
             <ul class="bottom-link">
@@ -265,8 +281,8 @@ $companyName = $companyProfile['name'];
                             <th style="width:40px;">ID</th>
                             <th style="width:60px;">Name</th>
                             <th style="width:10px;">Quantity</th>
-                            <th style="width:10px;">UnitPrice(RM)</th>
-                            <th style="width:20px;">Variant</th>
+                            <th style="width:10px;">Unit Price</th>
+                            <th style="width:20px;">Current User</th>
                             <th style="width:100px;">Description</th>
                             <th style="width:30px;">Category</th>
                             <th style="width:30px;">Status</th>
@@ -302,15 +318,24 @@ $companyName = $companyProfile['name'];
                                         <td><?php echo $row['description'];?></td>
                                         <td><?php echo $row['category'];?></td>
                                         <td><?php echo $row['status'];?></td>
-                                        <td>
-                                            <a href="edit.php?editid=<?php echo htmlentities($row['id']);?>" class="btn btn-sm" style="background-color:#1988F5; margin-right:5px;"> <ion-icon name="create-outline"></ion-icon>
-</a>
-                                            <a href="Inventory.php?delid=<?php echo htmlentities($row['id']);?>" onClick ="return confirm('Are you sure you want to delete this product ?');" class="btn btn-danger btn-sm"><span class="glyphicon glyphicon-trash"></span><ion-icon name="trash-outline"></ion-icon></a>
+                                        <td style="display: flex; flex-direction: column; gap: 5px;">
 
-                                            <a href="printbarcode.php?barcodeid=<?php echo htmlentities($row['id']);?>" class="btn btn-sm" style="background-color: #EDF015; margin-left: 5px;">
-                                            <ion-icon name="print-outline"></ion-icon>
-</a>
-                                        </td>
+    <?php if (!isset($_SESSION['guest']) || $_SESSION['guest'] === false): ?>
+    <a href="edit.php?editid=<?= htmlentities($row['id']) ?>" class="btn btn-sm" style="background: linear-gradient(to right, #064e18ff, #10b92cff); color: white;">
+        <ion-icon name="create-outline"></ion-icon> Edit
+    </a>
+    <a href="Inventory.php?delid=<?= htmlentities($row['id']) ?>" onClick="return confirm('Are you sure you want to delete this product ?');" class="btn btn-sm" style="background: linear-gradient(to right, #064e18ff, #10b92cff); color: white;">
+        <ion-icon name="trash-outline"></ion-icon> Delete
+    </a>
+    <a href="printbarcode.php?barcodeid=<?= htmlentities($row['id']) ?>" class="btn btn-sm" style="background: linear-gradient(to right, #064e18ff, #10b92cff); color: white;">
+        <ion-icon name="print-outline"></ion-icon> Print
+    </a>
+<?php else: ?>
+    <div style="display: flex; justify-content: center; align-items: center; height: 100%;">
+        <span style="color: gray;">View Only</span>
+    </div>
+<?php endif; ?>
+</td>
                                     </tr>
 
                                     <?php

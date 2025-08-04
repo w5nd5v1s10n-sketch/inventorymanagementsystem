@@ -42,18 +42,16 @@ $companyName = $companyProfile['name'];
 </svg>
 </head>
 <style>
-	body{
-		background: linear-gradient(90deg, #4b6cb7 0%, #182848 100%);
-		font-family:Arial;
-	}
-	</style>
+  body {
+    background-image: url("picture/loginbg.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+  }
+</style>
 <body>
-
-<div style="text-align: center;">
-    <h1 style="color:white; font-size:50px; margin-top:25px; font-family:Arial;">
-        <strong><?php echo $companyName; ?></strong>
-    </h1>
-</div>
 
 
 <div class="col-md-12">
@@ -83,9 +81,26 @@ $companyName = $companyProfile['name'];
 		<div class="input-container">
 		<input type="password" name="password" placeholder="Enter password" class="form-control" required>
 		</div>
-		<button type="submit" class="submit">Login</button>
-</form>
-	</div>
+		<button type="submit" class="submit"
+    style="background: linear-gradient(to right, #064e22ff, #10b948ff);
+           color: white; font-weight: bold; cursor: pointer;
+           width: 100%; padding: 10px; border: none; border-radius: 5px;
+           box-shadow: 0 4px 6px rgba(0, 0, 0, 0.65);">
+    Login
+</button>
+    <form method="post" action="Login2.php" style="margin-top: 10px;">
+    <button type="submit" name="guest_login"
+    style="width: 100%; padding: 10px; border: none; border-radius: 5px;
+           background: linear-gradient(to right, #064e22ff, #10b948ff);
+           color: white; font-weight: bold; cursor: pointer;
+           box-shadow: 0 4px 6px rgba(0, 0, 0, 0.65);">
+    CONTINUE AS GUEST
+</button>
+  </form>
+  </form>
+
+
+</div>
 	
 </body>
 </html>

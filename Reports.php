@@ -2,12 +2,23 @@
 session_start();
 require_once "config.php";
 
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['selected_ids'])) {
+    $selectedIds = array_map('intval', $_POST['selected_ids']);
+    if (!empty($selectedIds)) {
+        $placeholders = implode(',', array_fill(0, count($selectedIds), '?'));
+        $query = "DELETE FROM report WHERE id IN ($placeholders)";
+        $stmt = mysqli_prepare($conn, $query);
+        mysqli_stmt_bind_param($stmt, str_repeat('i', count($selectedIds)), ...$selectedIds);
+        mysqli_stmt_execute($stmt);
+    }
+    header("Location: Reports.php");
+    exit;
+}
 
 isset($_SESSION['login']) && $_SESSION['login'] === true ? '' : header("Location:Login.php");
 $c_category = count_by_id('category');
 $c_inventory = count_by_id('inventory');
 $c_users = count_by_id('users');
-
 
 $companyId = 1; 
 $query = "SELECT * FROM companyprofile WHERE id = ?";
@@ -20,21 +31,27 @@ $companyProfileImagePath = $companyProfile['profilepicture'];
 $companyName = $companyProfile['name'];
 ?>
 
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="testin3.css">
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.15.0/font/bootstrap-icons.css" rel="stylesheet">
-    <link href="https://cdn.datatables.net/1.10.25/css/dataTables.bootstrap.min.css" rel="stylesheet"/>
-       
-    
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="testin3.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.15.0/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    .dashboard {
+      background-color: #f1f1f1;
+      padding: 20px;
+    }
+    .page-header h2 {
+      font-size: 24px;
+      font-weight: bold;
+    }
+    .btn {
+      border-radius: 6px;
+    }
+  </style>
 </head>
 <body>
 <nav>
@@ -122,93 +139,94 @@ $companyName = $companyProfile['name'];
         </div>
     </nav>
 
-    <section class="dashboard">
-        <div class="top">
-            <ion-icon class="navToggle" name="menu-outline"></ion-icon>
-        </div>
-
-        <div class="content-wrapper">
-    <div class="container">
-        <div class="row">
-            <div class="col-md-12">
-                <div class="page-header">
-                    <h2><ion-icon name="reader"></ion-icon>     Inventory Journal</h2>
-
-                    <form class="form-inline" method="POST" action="">
-                        <div class="row">
-                            <div class="col-md-5">
-                                <label>Date:</label>
-                                <input type="date" class="form-control" placeholder="Start" name="date1"
-                                    value="<?php echo isset($_POST['date1']) ? $_POST['date1'] : '' ?>" />
-                                    
-                            </div>
-                            
-                            <div class="col-md-5">
-                                <label>To</label>
-                                <input type="date" class="form-control" placeholder="End" name="date2"
-                                    value="<?php echo isset($_POST['date2']) ? $_POST['date2'] : '' ?>" />
-                                    
-                            </div>
-                            <div class="col-md-1">
-                            <button class="btn btn-primary" name="search" style="margin-top:24px; "><ion-icon
-                                        name="search"></ion-icon></button>
-                            </div>
-                            <div class="col-md-1">
-                            <a href="Reports.php" type="button" class="btn btn-success" style="margin-top:24px; margin-left:-40px;"><ion-icon
-                                        name="refresh"></ion-icon></a>
-                            </div>
-                        </div>
-                   
-                    </form>
-                    <br /><br />
-                    <div class="row" id="lightgallery">
-                    <div class="table-responsive">
-                        <table class="table table-bordered table-striped" >
-                            <thead class="alert-info">
-                                <tr>
-                                <th class="fixed-column">ProductID</th>
-                                    <th class="fixed-column">ProductName</th>
-                                    <th class="fixed-column">Quantity</th>
-                                    <th class="fixed-column-action">Action</th>
-                                    <th class="fixed-column">Status</th>
-                                    <th class="fixed-column-date">Date</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <?php include 'Range.php' ?>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
+  <section class="dashboard">
+    <div class="content-wrapper">
+      <div class="container">
+        <div class="page-header">
+          <h2><ion-icon name="reader"></ion-icon> Inventory Journal</h2>
+          <form method="POST" action="Reports.php" id="deleteForm">
+            <div class="row">
+              <div class="col-md-5">
+                <label>Date:</label>
+                <input type="date" class="form-control" name="date1" value="<?php echo isset($_POST['date1']) ? $_POST['date1'] : '' ?>" />
+              </div>
+              <div class="col-md-5">
+                <label>To</label>
+                <input type="date" class="form-control" name="date2" value="<?php echo isset($_POST['date2']) ? $_POST['date2'] : '' ?>" />
+              </div>
+              <div class="col-md-1">
+                <button class="btn btn-primary" name="search" style="margin-top:24px; background: linear-gradient(to right, #064e18, #10b92c);">
+                  <ion-icon name="search"></ion-icon>
+                </button>
+              </div>
+              <div class="col-md-1">
+                <a href="Reports.php" class="btn btn-success" style="margin-top:24px; margin-left:-40px; background: linear-gradient(to right, #064e18, #10b92c);">
+                  <ion-icon name="refresh"></ion-icon>
+                </a>
+              </div>
             </div>
+
+            <br />
+            <div class="table-responsive">
+              <table class="table table-striped">
+                <thead class="table-light sticky-top">
+                  <tr>
+                    <th><input type="checkbox" id="select-all"></th>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Quantity</th>
+                    <th>Action</th>
+                    <th>Status</th>
+                    <th>Variant</th>
+                    <th>Date</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <?php
+                  require 'config.php';
+                  if (isset($_POST['search'])) {
+                      $date1 = date("Y-m-d", strtotime($_POST['date1']));
+                      $date2 = date("Y-m-d", strtotime($_POST['date2']));
+                      $reportQuery = mysqli_query($conn, "SELECT * FROM report WHERE STR_TO_DATE(`date`, '%Y-%m-%d') BETWEEN '$date1' AND '$date2' ORDER BY `mainid` ASC");
+                  } else {
+                      $reportQuery = mysqli_query($conn, "SELECT * FROM report ORDER BY mainid DESC");
+                  }
+                  if (mysqli_num_rows($reportQuery) > 0) {
+                      while ($reportFetch = mysqli_fetch_array($reportQuery)) {
+                          echo '<tr>';
+                          echo '<td><input type="checkbox" class="row-checkbox" name="selected_ids[]" value="' . $reportFetch['id'] . '"></td>';
+                          echo '<td>' . $reportFetch['id'] . '</td>';
+                          echo '<td>' . $reportFetch['name'] . '</td>';
+                          echo '<td>' . $reportFetch['quantity'] . '</td>';
+                          echo '<td>' . $reportFetch['Action'] . '</td>';
+                          echo '<td>' . $reportFetch['status'] . '</td>';
+                          echo '<td>' . $reportFetch['variant'] . '</td>';
+                          echo '<td>' . $reportFetch['date'] . '</td>';
+                          echo '</tr>';
+                      }
+                  } else {
+                      echo '<tr><td colspan="8"><center>No Records Found</center></td></tr>';
+                  }
+                  ?>
+                </tbody>
+              </table>
+              <button type="submit" name="delete_selected" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete selected items?')">
+                <ion-icon name="trash-outline" style="vertical-align: middle;"></ion-icon> Delete Selected
+              </button>
+            </div>
+          </form>
         </div>
+      </div>
     </div>
-</div>
-</div>
+  </section>
 
-                    
-
-
-
-
-        <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
-    <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
-    <script src="./index.js"></script>
-    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.2/dist/umd/popper.min.js"></script>
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-<script src="https://code.jquery.com/jquery-3.7.0.js"></script>
-<script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
-<script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
-
-
-<script>
-      $(document).ready(function () {
-    $('#example').DataTable({
-      "searching": true,
-    
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+  <script>
+    document.getElementById('select-all').addEventListener('click', function() {
+      const checkboxes = document.querySelectorAll('.row-checkbox');
+      checkboxes.forEach(checkbox => checkbox.checked = this.checked);
     });
-  });
-    </script>
+  </script>
 </body>
 </html>

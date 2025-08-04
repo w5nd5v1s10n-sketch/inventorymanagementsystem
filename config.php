@@ -1,9 +1,9 @@
 <?php
 
-$servername = "localhost";
-$username = "root";
-$password = "";
-$dbname = "inventorymanagementsystem";
+$servername = "s2968";
+$username = "psrcops_psrcit";
+$password = "psrcadminuser07";
+$dbname = "psrcops_inventorymanagementsystem";
 $conn = mysqli_connect($servername, $username, $password, $dbname);
 
 if (!$conn) {

@@ -171,11 +171,11 @@ while ($locationFetch = mysqli_fetch_assoc($locationQuery)) {
                     value="<?php echo isset($_POST['date2']) ? $_POST['date2'] : '' ?>" />
             </div>
             <div class="col-md-1">
-                <button class="btn btn-primary" name="search" style="margin-top:24px; "><ion-icon
+                <button class="btn btn-primary" name="search" style="margin-top: 24px; background: linear-gradient(to right, #064e18ff, #10b92cff);"><ion-icon
                             name="search-outline"></ion-icon></button>
             </div>
             <div class="col-md-1">
-                <a href="Order.php" type="button" class="btn btn-success" style="margin-top:24px; margin-left:-40px;"><ion-icon
+                <a href="Order.php" type="button" class="btn btn-success" style="margin-top: 24px; margin-left:-40px; background: linear-gradient(to right, #064e18ff, #10b91eff);"><ion-icon
                             name="refresh-outline"></ion-icon></a>
             </div>
             <div class="col-md-2">
@@ -220,24 +220,24 @@ while ($locationFetch = mysqli_fetch_assoc($locationQuery)) {
 <div class="row" id="lightgallery" >
             <div class="col-md-12">
                 <div class="table-responsive">
-                <table class="table table-bordered table-striped" id="inventory"
-    style="border-top: 1px solid #dee2e6; border-left: 1px solid #dee2e6; border-bottom: 1px solid #dee2e6; margin-top:5px;">
-    <thead>
-        <tr>
-            <th>Tracking ID</th>
-            <th>Product ID</th>
-            <th>Name</th>
-            <th>Quantity</th>
-            <th>Unit Price</th>
-            <th>Location</th>
-            <th>Transfered Date</th>
-        </tr>
-    </thead>
-    <tbody>
-    <?php include 'orderrange.php' ?>
-    </tbody>
-</table>
-                </div>
+                <div style="max-height: 350px; overflow-y: auto; border: 1px solid #dee2e6; margin-top:3px;">
+    <table class="table table-bordered table-striped" id="inventory" style="margin: 0;">
+        <thead style="position: sticky; top: 0; background: white; z-index: 1;">
+            <tr>
+                <th style="background:white;">Tracking ID</th>
+                <th style="background:white;">Product ID</th>
+                <th style="background:white;">Name</th>
+                <th style="background:white;">Quantity</th>
+                <th style="background:white;">Unit Price</th>
+                <th style="background:white;">Location</th>
+                <th style="background:white;">Transfered Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php include 'orderrange.php' ?>
+        </tbody>
+    </table>
+</div>
 
                 
 

@@ -84,4 +84,6 @@ const fetchedData = fetch("./data.json")
                         // You can use AJAX, fetch API, or any other method to make a server request
                         // Update the table content with the filtered data
                     }
+
+                    
                     

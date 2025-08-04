@@ -120,39 +120,34 @@ $companyName = $companyProfile['name'];
             <div class="col-md-12 col-offset-2">
 <h2><ion-icon name="receipt"></ion-icon>     Audit trial</h2>
         <div class="card" style="margin-top:10px;">
-            <div class="card-body">
-                <table class="table table-bordered table-striped table-hover">
-                    <thead>
-                        <tr>
-                            <th class="py-1 px-2">#</th>
-                            <th class="py-1 px-2">DateTime</th>
-                            <th class="py-1 px-2">Username</th>
-                            <th class="py-1 px-2">Action Made</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                    <?php
-// Fetch data from the database and populate the table
-include "config.php";
+<div class="table-responsive" style="max-height: 500px; overflow-y: auto;">
+    <table class="table table-bordered table-striped table-hover mb-0">
+        <thead class="table-header" style="position: sticky; top: 0; background: linear-gradient(to right, #064e3b, #10b981); color: white; z-index: 1;">
+            <tr>
+                <th class="py-1 px-2">#</th>
+                <th class="py-1 px-2">DateTime</th>
+                <th class="py-1 px-2">Username</th>
+                <th class="py-1 px-2">Action Made</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php
+            include "config.php";
+            $auditTrailQuery = "SELECT * FROM audittrails ORDER BY datetime DESC";
+            $result = mysqli_query($conn, $auditTrailQuery);
 
-$auditTrailQuery = "SELECT * FROM audittrails ORDER BY datetime DESC";
-$result = mysqli_query($conn, $auditTrailQuery);
-
-
-while ($row = mysqli_fetch_assoc($result)) {
-    echo "<tr>";
-    echo "<td class='py-1 px-2'>". $row['id'] ."</td>";
-    echo "<td class='py-1 px-2'>" . $row['datetime'] . "</td>";
-    echo "<td class='py-1 px-2'>" . $row['username'] . "</td>";
-    echo "<td class='py-1 px-2'>" . $row['action'] . "</td>";
-    echo "</tr>";
-   
-}
-?>
-
-                    </tbody>
-                </table>
-            </div>
+            while ($row = mysqli_fetch_assoc($result)) {
+                echo "<tr>";
+                echo "<td class='py-1 px-2'>". $row['id'] ."</td>";
+                echo "<td class='py-1 px-2'>" . $row['datetime'] . "</td>";
+                echo "<td class='py-1 px-2'>" . $row['username'] . "</td>";
+                echo "<td class='py-1 px-2'>" . $row['action'] . "</td>";
+                echo "</tr>";
+            }
+            ?>
+        </tbody>
+    </table>
+</div>
         </div>
         </div>
         </div>

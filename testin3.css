@@ -28,7 +28,7 @@ body {
     min-height: 100vh;
     background-color: var(--dash-color);
     font-family: 'Poppins', sans-serif;
-    /* overflow-x: hidden; */
+    overflow-x: hidden;
 }
 
 
@@ -58,8 +58,9 @@ body.dark {
     border-radius: 100px;
 }
 ::-webkit-scrollbar-thumb{
-    background-color: var(--primary-color);
+    background: linear-gradient(to right, #064e1c, #10b943); /* Dark to light green */
     border-radius: 100px;
+    border: 1px solid #000000; /* Light border for contrast */
 }
 .form-container {
     width: 400px;
@@ -265,7 +266,7 @@ nav {
     left: 0;
     height: 100%;
     width: 220px;
-    background-color: var(--nav-color);
+    background: linear-gradient(180deg, #267700 0%, #319c00 50%, #3bb416 75%, #3ebe53 100%);
     padding: 10px 0 10px 10px;
     transition: var(--time-03);
 }
@@ -799,37 +800,24 @@ textarea{
 
 
 
-.allButton{
-    display: inline-block; /* or block */
-    padding: 10px 20px; /* Adjust the padding values according to your preference */
+.allButton {
+    display: inline-block;
+    padding: 10px 20px;
     text-decoration: none;
     color: #fff;
-    background-color:#4F46E5; 
- 
-    border-radius:10px;
-    width:170px;
-    text-align:center;
+    background: linear-gradient(to right, #0e4e06, #2cb910); /* Dark green to light green */
+    border: none;
+    border-radius: 10px;
+    width: 170px;
+    text-align: center;
     font-weight: bold;
-     
+    transition: all 0.3s ease;
 }
 
 .allButton:hover {
-        background-color: rgb(56, 90, 194);
-      }
-
-
-      .popup-form {
-        display: none;
-        position: fixed;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        padding: 20px;
-        background-color: #fff;
-        border: 1px solid #ccc;
-        z-index: 1;
-      }
+    filter: brightness(1.1); /* Lightens the button on hover */
+    transform: scale(1.02);  /* Slight zoom effect */
+}
       
       /* You can add more styles for better appearance */
       
-

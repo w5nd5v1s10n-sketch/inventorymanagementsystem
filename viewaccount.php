@@ -145,8 +145,8 @@ $companyName = $companyProfile['name'];
                                     echo "<td>{$user_data['username']}</td>";
                                     // Add edit and delete links
                                     echo "<td>
-                                            <a href='edit_account.php?editid={$user_data['username']}' class='btn btn-warning btn-sm'>Change password</a>
-                                            <a href='deleteaccount.php?username={$user_data['username']}' class='btn btn-danger btn-sm'>Delete account</a>
+                                            <a href='edit_account.php?editid={$user_data['username']}' class='btn btn-warning btn-sm' style='background: linear-gradient(to right, #064e18ff, #10b92cff); color: white;'>Change password</a>
+                                            <a href='deleteaccount.php?username={$user_data['username']}' class='btn btn-danger btn-sm' style='background: linear-gradient(to right, #064e18ff, #10b92cff); color: white;'>Delete account</a>
                                         </td>";
                                     echo "</tr>";
                                 }

@@ -166,6 +166,10 @@ $companyName = $companyProfile['name'];
         <input type="number" name="quantity" id="quantity" class="form-control" required="" placeholder="">
     </div>
 
+    <label>Current User</label>
+<input type="text" class="form-control" name="current_user" placeholder="Enter current user (variant)">
+
+
     <div class="col-md-2">
         <div style="display:flex;">
         <label for="unit_price" class="form-label">Unit Price</label> 
@@ -312,6 +316,7 @@ $companyName = $companyProfile['name'];
         $('#product_id').val(selectedInventoryId);
         $('#product_name').val(selectedInventoryName);
         $('#quantity').val(selectedInventoryQuantity);
+        
         $('#unit_price').val(selectedInventoryUnitPrice);
     });
 });

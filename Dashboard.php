@@ -1,5 +1,9 @@
 <?php
 session_start();
+if (!isset($_SESSION['login']) || $_SESSION['login'] !== true) {
+    header("Location: Login.php");
+    exit();
+}
 require_once "config.php";
 
 isset($_SESSION['login']) && $_SESSION['login']===true? '': header("Location:Login.php");
@@ -70,45 +74,57 @@ $companyName = $companyProfile['name'];
     </a>
 </li>
 <li class="navList">
+    <?php if (!isset($_SESSION['guest']) || $_SESSION['guest'] === false): ?>
     <a href="Product.php">
         <ion-icon name="add-circle"></ion-icon> <!-- Change to the desired icon name, e.g., "bag-outline" for product -->
         <span class="links">Add Product</span>
     </a>
+    <?php endif; ?>
 </li>
 
     <li class="navList">
+        <?php if (!isset($_SESSION['guest']) || $_SESSION['guest'] === false): ?>
         <a href="Category.php">
             <ion-icon name="grid"></ion-icon> <!-- Change to the desired icon name, e.g., "person-outline" for account -->
             <span class="links">Category</span>
         </a>
+        <?php endif; ?>
     </li>  
 
     <li class="navList">
+        <?php if (!isset($_SESSION['guest']) || $_SESSION['guest'] === false): ?>
         <a href="Order.php">
         <ion-icon name="swap-horizontal"></ion-icon> <!-- Change to the desired icon name, e.g., "person-outline" for account -->
             <span class="links">Product Transfer</span>
         </a>
+        <?php endif; ?>
     </li> 
 
     <li class="navList">
+        <?php if (!isset($_SESSION['guest']) || $_SESSION['guest'] === false): ?>
         <a href="Reports.php">
             <ion-icon name="reader"></ion-icon> <!-- Change to the desired icon name, e.g., "person-outline" for account -->
             <span class="links">Inventory Journal</span>
         </a>
+        <?php endif; ?>
     </li> 
 
     <li class="navList">
+        <?php if (!isset($_SESSION['guest']) || $_SESSION['guest'] === false): ?>
         <a href="audittrails.php">
         <ion-icon name="receipt"></ion-icon> <!-- Change to the desired icon name, e.g., "person-outline" for account -->
             <span class="links">Audit trails</span>
         </a>
+        <?php endif; ?>
     </li> 
 
     <li class="navList">
+        <?php if (!isset($_SESSION['guest']) || $_SESSION['guest'] === false): ?>
         <a href="Settings.php">
             <ion-icon name="cog"></ion-icon> <!-- Change to the desired icon name, e.g., "person-outline" for account -->
             <span class="links">Settings</span>
         </a>
+        <?php endif; ?>
     </li>          
             </ul>
             <ul class="bottom-link">
@@ -133,8 +149,8 @@ $companyName = $companyProfile['name'];
             <h2><ion-icon name="stats-chart"></ion-icon>   Dashboard</h2>
      <div style="display:flex;">
      <div class="col-md-3">
-     <a href="viewaccount.php" class="boxdash" style="background: linear-gradient(90deg, #00d2ff 0%, #3a47d5 100%);">  
-    <ion-icon name="person-circle-outline" style="font-size: 5em;"></ion-icon>
+     <a href="viewaccount.php" class="boxdash" style="background: linear-gradient(90deg, #48e200ff 0%, #3bee05dc 50%, #74ff8be0 100%); max-width: 200px; display: block;">  
+    <ion-icon name="person-circle-outline" style="font-size: 4em;"></ion-icon>
     <div>
         <h2 class="margin-top"><?php echo $c_users; ?></h2>
         <p class="text-muted">Users</p>
@@ -143,9 +159,9 @@ $companyName = $companyProfile['name'];
 </div>
 
 <div class="col-md-3">
-	<a href="Category.php" class="boxdash" style="background: linear-gradient(90deg, #00C9FF 0%, #92FE9D 100%);">
+	<a href="Category.php" class="boxdash" style="background: linear-gradient(90deg, #48e200ff 0%, #3bee05dc 50%, #74ff8be0 100%); max-width: 200px; display: block;">
     
-    <ion-icon name="grid-outline" style="font-size: 5em;"></ion-icon>   
+    <ion-icon name="grid-outline" style="font-size: 4em;"></ion-icon>   
     <div>  
           <h2 class="margin-top"> <?php  echo $c_category; ?> </h2>
           <p class="text-muted">Categories</p>
@@ -154,8 +170,8 @@ $companyName = $companyProfile['name'];
 </div>
 
 <div class="col-md-3">
-	<a href="Inventory.php" class="boxdash" style="background: linear-gradient(90deg, #FC466B 0%, #3F5EFB 100%);">
-    <ion-icon name="file-tray-full-outline" style="font-size: 5em;"></ion-icon> 
+	<a href="Inventory.php" class="boxdash" style="background: linear-gradient(90deg, #48e200ff 0%, #3bee05dc 50%, #74ff8be0 100%); max-width: 200px; display: block;">
+    <ion-icon name="file-tray-full-outline" style="font-size: 4em;"></ion-icon> 
     <div>
           <h2 class="margin-top"> <?php  echo $c_inventory; ?> </h2>
           <p class="text-muted">Products</p>
@@ -163,9 +179,9 @@ $companyName = $companyProfile['name'];
 	</a>
 </div>
 
-<div class="col-md-3">
-    <a href="viewlocation.php" class="boxdash" style="background: linear-gradient(90deg, #f8ff00 0%, #3ad59f 100%); margin-left:auto;">
-    <ion-icon name="location-outline" style="font-size: 5em;"></ion-icon> 
+<div class="col-md-4">
+    <a href="viewlocation.php" class="boxdash" style="background: linear-gradient(90deg, #48e200ff 0%, #3bee05dc 50%, #74ff8be0 100%); max-width: 200px; display: block;">
+    <ion-icon name="location-outline" style="font-size: 4em;"></ion-icon> 
     <div>
           <h2 class="margin-top"> <?php  echo $c_location; ?> </h2>
           <p class="text-muted">Location</p>
@@ -183,8 +199,8 @@ $companyName = $companyProfile['name'];
                         <table class="table table-bordered table-striped">
                             <thead class="alert-info">
                                 <tr>
-                                <th class="fixed-column">ProductID</th>
-                                    <th class="fixed-column">ProductName</th>
+                                <th class="fixed-column">Product ID</th>
+                                    <th class="fixed-column">Product Name</th>
                                     <th class="fixed-column">Quantity</th>
                                 </tr>
                             </thead>
@@ -203,8 +219,8 @@ $companyName = $companyProfile['name'];
                         <table class="table table-bordered table-striped">
                             <thead class="alert-info">
                                 <tr>
-                                <th class="fixed-column">ProductID</th>
-                                    <th class="fixed-column">ProductName</th>
+                                <th class="fixed-column">Product ID</th>
+                                    <th class="fixed-column">Product Name</th>
                                     <th class="fixed-column">Quantity</th>
                                 </tr>
                             </thead>

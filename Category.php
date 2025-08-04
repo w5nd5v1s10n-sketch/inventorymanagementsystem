@@ -15,8 +15,6 @@ unset($_SESSION['successEditMessage']);
 if(isset($_GET['delid'])){
     
     $delid = $_GET['delid'];
-    
-    echo "ID to delete: " . $delid;
     $stmt = mysqli_prepare($conn, "DELETE FROM category WHERE categoryid=?");
     mysqli_stmt_bind_param($stmt, "s", $delid);
     $result = mysqli_stmt_execute($stmt);
@@ -50,6 +48,12 @@ $companyName = $companyProfile['name'];
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="testin3.css">
+    <style>
+  html, body {
+    overflow: hidden;
+    height: 100%;
+  }
+</style>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
     <title>Document</title>
@@ -185,14 +189,16 @@ $companyName = $companyProfile['name'];
 </div>
         <div class="row">
             <div class="col-md-12">
-                <div class="table-responsive" style="margin-top:20px;">
-                    <table class="table table-bordered table-striped">
-                        <thead>
-                            <th>Category ID</th>
-                            <th>Category Name</th>
-                            <th>Description</th>
-                            <th>Actions</th>
-                        </thead>
+                <div class="table-responsive" style="margin-top:10px; overflow-x:auto; overflow-y:auto; max-width:100%; max-height:390px;">
+  <table class="table table-bordered table-striped" style="min-width:800px; table-layout: fixed;">
+    <thead>
+  <tr>
+    <th style="white-space: nowrap; position: sticky; top: 0; background-color: white; z-index: 2;">Category ID</th>
+    <th style="white-space: nowrap; position: sticky; top: 0; background-color: white; z-index: 2;">Category Name</th>
+    <th style="white-space: nowrap; position: sticky; top: 0; background-color: white; z-index: 2;">Description</th>
+    <th style="white-space: nowrap; position: sticky; top: 0; background-color: white; z-index: 2;">Actions</th>
+  </tr>
+</thead>
                         <tbody>
                             <?php
                             require_once "config.php";
@@ -228,8 +234,18 @@ $companyName = $companyProfile['name'];
                                         <td><?php echo $row['categoryname'];?></td>
                                         <td><?php echo $row['categorydescription'];?></td>
                                         <td>
-                                            <a href="editcategory.php?editid=<?php echo htmlentities($row['categoryid']);?>" class="btn btn-sm" style="background-color:#1988F5; margin-right:5px;"> <ion-icon name="create-outline"></ion-icon>
-                                            <a href="Category.php?delid=<?php echo htmlentities($row['categoryid']);?>" onClick="confirmDelete(); return false;" class="btn btn-danger btn-sm"><ion-icon name="trash-outline"></ion-icon></a>
+                                            <a href="editcategory.php?editid=<?php echo htmlentities($row['categoryid']); ?>" 
+   class="btn btn-sm" 
+   style="background: linear-gradient(to right, #064e22ff, #10b948ff); color: white; margin-right: 5px; border: none; padding: 6px 12px; border-radius: 5px; text-decoration: none; display: inline-flex; align-items: center;">
+   <ion-icon name="create-outline" style="margin-right: 5px;"></ion-icon>
+   Edit
+</a>
+                                            <a href="Category.php?delid=<?php echo htmlentities($row['categoryid']); ?>" 
+   onClick="confirmDelete(); return false;" 
+   class="btn btn-sm" 
+   style="background: linear-gradient(to right, #064e18ff, #10b948ff); color: white; border: none; padding: 6px 12px; border-radius: 5px; text-decoration: none; display: inline-flex; align-items: center;">
+   <ion-icon name="trash-outline" style="margin-right: 5px;"></ion-icon>
+   Delete
 </a>
                                         </td>
                                     </tr>
@@ -306,7 +322,12 @@ $companyName = $companyProfile['name'];
     } ?>
 </ul>
 
-<a href="addcategory.php" class="allButton">Add category</a>
+<div style="position: relative; height: 50px;">
+  <a href="addcategory.php" class="allButton" 
+     style="position: absolute; top: -60px; background: linear-gradient(to right, #064e0aff, #10b92cff); color: white; border: none; padding: 10px 20px; text-decoration: none; border-radius: 5px; display: inline-block;">
+     Add category
+  </a>
+</div>
             </div>
         </div>
     </div>

@@ -6,6 +6,7 @@ if (isset($_POST['addorder'])) {
     $product_id = $_POST['product_id'];
     $product_name = $_POST['product_name'];
     $quantity = $_POST['quantity'];
+    $current_user = $_POST['current_user'];
     $unit_price = $_POST['unit_price'];
     $location = $_POST['location'];
 
@@ -51,15 +52,22 @@ if (isset($_POST['addorder'])) {
             // Execute the update statement
             if ($updateStmt->execute()) {
                 // Insert into the deliverorder table
-                $insertSql = "INSERT INTO deliverorder (productid, name, quantity, unitprice, location) VALUES (?, ?, ?, ?, ?)";
-                $insertStmt = $conn->prepare($insertSql);
+                $insertSql = "INSERT INTO deliverorder (productid, name, quantity, unitprice, location, variant, addeddate) 
+              VALUES (?, ?, ?, ?, ?, ?, NOW())";
+$insertStmt = $conn->prepare($insertSql);
+
+if (!$insertStmt) {
+    die("Error in prepare statement: " . $conn->error);
+}
+
+// ✅ Only this binding is needed
+$insertStmt->bind_param("ssisss", $product_id, $product_name, $quantity, $unit_price, $location, $current_user);
+
+
 
                 if (!$insertStmt) {
                     die("Error in prepare statement: " . $conn->error);
                 }
-
-                // Bind parameters for the insert statement
-                $insertStmt->bind_param("ssids", $product_id, $product_name, $quantity, $unit_price, $location);
 
                 // Execute the insert statement
                 if ($insertStmt->execute()) {

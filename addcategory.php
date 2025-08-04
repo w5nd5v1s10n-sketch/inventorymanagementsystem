@@ -177,7 +177,17 @@ $companyName = $companyProfile['name'];
                         <form class="row g-3" method="POST" id="categoryForm">
                         <div class="col-md-5">
                             <label for="category_id" class="form-label">Category ID</label>
-                                <input type="text" name="category_id" id="category_id" class="form-control" required="" placeholder="">
+                                <select name="category_id" id="category_id" class="form-select" required>
+    <option value="" selected disabled>-- Select Category ID --</option>
+    <option value="CMP">CMP (Computers)</option>
+    <option value="TLS">TLS (Tools)</option>
+    <option value="STP">STP (SETUP)</option>
+    <option value="CPN">CPN (Components)</option>
+    <option value="ELC">ELC (Electronics)</option>
+    <option value="PRT">PRT (Printer)</option>
+    <option value="PRT">TBT (Tablet)</option>
+    <option value="PRT">SIM (Sim Cards)</option>
+</select>
                         </div>
 
                     <div class="col-md-7">
